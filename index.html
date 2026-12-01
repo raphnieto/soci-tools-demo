@@ -3038,6 +3038,9 @@ body:has(#cvBar:not([hidden])) #stWrap{bottom:110px!important}
 #cvMonths .cvd .cvdc{bottom:12%;font-size:7.5px;letter-spacing:-.3px;white-space:nowrap}
 #cvMonths .cvd.has.gig .cvdc{color:#fff;opacity:.9}
 #cvMonths .cvd .cvdc.neg{color:#b42318}
+#cvMonths .cvd .dts{display:none!important}
+#cvMonths .cvd .cvcnt{position:absolute;top:-7px;right:-7px;z-index:2;min-width:13px;height:13px;padding:0 2px;box-sizing:border-box;border-radius:7px;background:#fff;color:#2563eb;border:1.25px solid #2563eb;font:600 8.5px/10.5px -apple-system,BlinkMacSystemFont,sans-serif;text-align:center;pointer-events:none}
+#cvMonths .cvd.has.soft .cvcnt{color:#111;border-color:#111}
 #view-leads .ldlist .cv:has(.cvnet){flex-direction:column;align-items:flex-end;gap:1px}
 #view-leads .cv .cvg{display:inline-flex;align-items:center;gap:8px}
 #view-leads .cv .cvnet{font-size:11px;font-weight:500;color:#6b7280;line-height:1.2}
@@ -4385,6 +4388,9 @@ body:has(#cvBar:not([hidden])) #savedHint{bottom:96px}
   inv('1082', "Theo", "Hunt", 'theo.hunt@example.com', "Hunt Wedding (Truck Package, 100 Guests)", new Date('2027-11-06T12:00:00'), 3710, '6:00pm - 8:00pm', "The Bradford, Chapel Hill, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0, 96, 'Orange'); Y27.push(['1082', '2027-11-06', 0]);
   inv('1083', "Ada", "Quinn", 'ada.quinn@example.com', "Quinn Friendsgiving (Tent Package, 40 Guests)", new Date('2027-11-13T12:00:00'), 1350, '6:00pm - 8:00pm', "7 Trinity Ave, Durham, NC", 'Margherita, Pepperoni, Bianca', 0, 99, 'Durham'); Y27.push(['1083', '2027-11-13', 0]);
   inv('1084', "Max", "Fields", 'max.fields@example.com', "Fields Holiday Party (Tent Package, 65 Guests)", new Date('2027-12-04T12:00:00'), 1950, '6:00pm - 8:00pm', "500 Glenwood Ave, Raleigh, NC", 'Margherita, Pepperoni, Bianca', 0, 102, 'Wake'); Y27.push(['1084', '2027-12-04', 0]);
+  // two gigs on the same day (shows the count badge on the calendar)
+  inv('1090', 'Mark', 'Ellis', 'mark.ellis@example.com', 'Ellis Office Holiday Lunch (Tent Package, 40 Guests)', new Date('2026-12-19T12:00:00'), 1350, '11:30am - 1:30pm', '200 Main St, Durham, NC', 'Margherita, Pepperoni, Bianca', 0.5, 25, 'Durham'); Y27.push(['1090', '2026-12-19', 0.5]);
+  inv('1091', 'Gwen', 'Hollis', 'gwen.hollis@example.com', 'Hollis Graduation Lunch (Tent Package, 50 Guests)', new Date('2027-05-22T12:00:00'), 1500, '11:30am - 1:30pm', '12 Oakwood Ave, Raleigh, NC', 'Margherita, Pepperoni, Bianca', 0.5, 20, 'Wake'); Y27.push(['1091', '2027-05-22', 0.5]);
   INV.sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   // ---------- Google Calendar (events already on the calendar) ----------
@@ -7421,7 +7427,7 @@ setStep(1);
       for (let i = 0; i < first; i++) h += '<span></span>';
       for (let d = 1; d <= days; d++) {
         const key = y + '-' + pad(mo + 1) + '-' + pad(d), L = byDay[key] || [], PL = byP[key] || [], cls = 'cvd' + (PL.length ? ' pers' + (PL.some(x => x.fin) ? ' fin' : '') : '') + (L.length ? ' has' + (L.some(isGig) ? ' gig' : ' soft') : '') + (L.some(x => x.flags.length) ? ' chg' : '') + (key === iso(today) ? ' today' : '') + (key === selDay ? ' sel' : '');
-        h += '<button type="button" class="' + cls + '" data-d="' + key + '" title="' + esc(L.map(x => x.title).concat(PL.map(x => 'Personal: ' + x.title)).join(' | ')) + '">' + d + (() => { const t = L.reduce((a, x) => { const c = contribOf(x); return c ? a + c.net : a; }, 0); return t ? '<small class="cvdc' + (t < 0 ? ' neg' : '') + '">' + window.__k(t) + '</small>' : ''; })() + (L.length ? '<span class="dts">' + L.slice(0, 3).map(() => '<i></i>').join('') + (L.length > 3 ? '<b>+</b>' : '') + '</span>' : '') + '</button>';
+        h += '<button type="button" class="' + cls + '" data-d="' + key + '" title="' + esc(L.map(x => x.title).concat(PL.map(x => 'Personal: ' + x.title)).join(' | ')) + '">' + d + (() => { const t = L.reduce((a, x) => { const c = contribOf(x); return c ? a + c.net : a; }, 0); return t ? '<small class="cvdc' + (t < 0 ? ' neg' : '') + '">' + window.__k(t) + '</small>' : ''; })() + (L.length > 1 ? '<span class="cvcnt">' + L.length + '</span>' : '') + '</button>';
       }
       h += '</div></div>';
     }
