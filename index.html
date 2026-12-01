@@ -7282,7 +7282,8 @@ setStep(1);
       if (e) { const n = num(i.invoice_number); if (!e.inv || (e.nums.includes(n) && !e.nums.includes(num(e.inv.invoice_number)))) { if (e.inv) e.extra.push(e.inv); e.inv = i; } else e.extra.push(i); }
       else if (paid(i) && !dismissed.includes(i.id)) ready.push(i);
     });
-    evs.forEach(e => { if (e.inv) e.flags = drift(e.inv, e); });
+    invs.filter(i => i.sale_or_service_date && i.sale_or_service_date < today && !/CANCEL|REFUND|FAILED|DRAFT/.test(i.status || '')).forEach(i => { const e = findEvent(i); if (e && !e.inv) e.inv = i; });
+    evs.forEach(e => { if (e.inv && e.date >= today) e.flags = drift(e.inv, e); });
     ready.sort((a, b) => a.sale_or_service_date.localeCompare(b.sale_or_service_date));
   }
   function toParsed(inv) {
@@ -7335,6 +7336,20 @@ setStep(1);
   const FL = { date: 'date', 'service time': 'service time', menu: 'menu', guests: 'guest count', 'new invoice': 'new invoice', edited: 'details' };
   let openId = '', collapsed = true;
   const picks = new Set(); let pickConfirm = false, pickBusy = ''; const cmode = {};
+  const PAYSTOP = /^(wedding|weddings|party|birthday|corp|corporate|event|events|dinner|rehearsal|cocktail|hour|truck|tent|package|guests|guest|lunch|company|family|media|reception|celebration|holiday|anniversary|graduation|with|from)$/;
+  const payToks = t => lc(t).replace(/[’']s\b/g, '').split(/[^a-z]+/).filter(w => w.length >= 4 && !PAYSTOP.test(w));
+  const payOf = e => {
+    if (!e || !window.__payRows || !window.__rowNet) return null;
+    const et = new Set(payToks(e.title)); if (!et.size) return null;
+    const d0 = new Date(e.date + 'T12:00:00'), ym = e.date.slice(0, 7); let best = null, bs = 0;
+    for (const r of window.__payRows()) {
+      const hit = payToks(r.t).filter(w => et.has(w)).length; if (!hit) continue;
+      const ms = Object.keys(r.pay || {});
+      if (!ms.some(m => { const dm = (+m.slice(0, 4) - d0.getFullYear()) * 12 + (+m.slice(5, 7) - 1 - d0.getMonth()); return dm >= -8 && dm <= 2; })) continue;
+      const sc = hit * 10 + (ms.includes(ym) ? 5 : 0); if (sc > bs) { bs = sc; best = r; }
+    }
+    const n = best && window.__rowNet(best); return n ? { net: n.net } : null;
+  };
   const contribOf = e => { if (!e || !e.inv || !window.__contrib) return null; const g = (e.inv.payment_requests || []).reduce((a, r) => a + cents(r.computed_amount_money), 0) / 100; if (!(g > 0)) return null; let food = null; try { const c = window.__prep && window.__prep.cost(e); if (c) food = c.food; } catch (x) {} return window.__contrib({ gross: g, guests: (gnums(e.title || '')[0] || 0), truck: isTruck(e), desc: e.desc, food, payments: (e.inv.payment_requests || []).length }); };
   const contTip = c => 'Estimated net: ' + window.__k(c.rev) + ' revenue after sales tax, minus ' + window.__k(c.fees) + ' card fees, ' + window.__k(c.staff) + ' crew (' + c.crew.piz + ' pizzaiol' + (c.crew.piz === 1 ? 'o' : 'i') + (c.crew.foh ? ' + front of house' : '') + '), ' + (c.tow ? window.__k(c.tow) + ' towing, ' : '') + window.__k(c.food) + ' food, $50 other.';
   const TODO = /^\s*(order|buy|purchase|call|email|text|pick ?up|drop ?off|follow[- ]?up|remind(er)?|prep|pay|send|check|confirm|book|get|test|clean|return|ship|schedule|reply|renew|fix|research|compare)\b/i;
@@ -7432,7 +7447,7 @@ setStep(1);
       for (let i = 0; i < first; i++) h += '<span></span>';
       for (let d = 1; d <= days; d++) {
         const key = y + '-' + pad(mo + 1) + '-' + pad(d), L = byDay[key] || [], PL = byP[key] || [], cls = 'cvd' + (PL.length ? ' pers' + (PL.some(x => x.fin) ? ' fin' : '') : '') + (L.length ? ' has' + (L.some(isGig) ? ' gig' : ' soft') : '') + (L.some(x => x.flags.length) ? ' chg' : '') + (key === iso(today) ? ' today' : '') + (key === selDay ? ' sel' : '');
-        h += '<button type="button" class="' + cls + '" data-d="' + key + '" title="' + esc(L.map(x => x.title).concat(PL.map(x => 'Personal: ' + x.title)).join(' | ')) + '">' + d + (() => { const t = L.reduce((a, x) => { const c = contribOf(x); return c ? a + c.net : a; }, 0); return t ? '<small class="cvdc' + (t < 0 ? ' neg' : '') + '">' + window.__k(t) + '</small>' : ''; })() + (L.length > 1 ? '<span class="cvdd">' + '<i></i>'.repeat(Math.min(L.length, 3)) + (L.length > 3 ? '<b>+</b>' : '') + '</span>' : '') + '</button>';
+        h += '<button type="button" class="' + cls + '" data-d="' + key + '" title="' + esc(L.map(x => x.title).concat(PL.map(x => 'Personal: ' + x.title)).join(' | ')) + '">' + d + (() => { const t = L.reduce((a, x) => { const c = contribOf(x) || payOf(x); return c ? a + c.net : a; }, 0); return t ? '<small class="cvdc' + (t < 0 ? ' neg' : '') + '">' + window.__k(t) + '</small>' : ''; })() + (L.length > 1 ? '<span class="cvdd">' + '<i></i>'.repeat(Math.min(L.length, 3)) + (L.length > 3 ? '<b>+</b>' : '') + '</span>' : '') + '</button>';
       }
       h += '</div></div>';
     }
@@ -9048,6 +9063,7 @@ const SEED = [{"id": "s0", "t": "Casey Cole Wedding", "st": "Paid in full", "ful
   const coll = r => r2(Object.values(r.pay || {}).reduce((a, b) => a + (+b || 0), 0));
   const exAll = r => r2((+r.ex || 0) + (+r.tips || 0));
   // Shared with Calendar and the estimates: money received per month, and how much people tip on average.
+  window.__payRows = () => Object.values(D.tabs || {}).flatMap(t => t.rows || []);
   window.__payMonths = () => { const m = {}; Object.values(D.tabs || {}).forEach(t => (t.rows || []).forEach(r => Object.entries(r.pay || {}).forEach(([k, v]) => { m[k] = (m[k] || 0) + (+v || 0); }))); return m; };
   window.__netMonths = () => { const m = {}; Object.values(D.tabs || {}).forEach(t => (t.rows || []).forEach(r => { const full = +r.full || 0; let ratio = 1; if (full > 0) { if (isCons(r)) ratio = 1 - 0.029; else { const n = window.__rowNet ? window.__rowNet(r) : null; ratio = n ? n.net / full : 0.5; } } Object.entries(r.pay || {}).forEach(([k, v]) => { m[k] = (m[k] || 0) + (+v || 0) * ratio; }); })); return m; };
   window.__tipRate = () => { let tp = 0, g = 0; Object.values(D.tabs || {}).forEach(t => (t.rows || []).forEach(r => { if (r.full > 0 && !isCons(r)) { tp += +r.tips || 0; g += +r.full || 0; } })); return g ? tp / g : 0; };
