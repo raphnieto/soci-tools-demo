@@ -1,4 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+<!doctype html><html><head><script>
+// DEMO MODE: the demo always opens on Tuesday, December 1, 2026 so the calendar and sales totals look the same for every visitor
+(() => { const R = Date, off = R.UTC(2026, 11, 1, 12, 0, 0) - R.now();
+  function D(...a) { if (!new.target) return new R(R.now() + off).toString(); return a.length ? new R(...a) : new R(R.now() + off); }
+  D.prototype = R.prototype; D.now = () => R.now() + off; D.parse = R.parse; D.UTC = R.UTC; window.Date = D; })();
+</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 #view-leads .pill.drf{color:#b54708}
 #view-leads .ldraft{border:1px dashed #f5c48a;background:#fffaf2;border-radius:10px;padding:12px 14px;margin:0 0 16px;display:grid;gap:8px}
 #view-leads .ldraft .dbh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:#475467}
@@ -3029,6 +3034,9 @@ body:has(#cvBar:not([hidden])) #stWrap{bottom:110px!important}
 #cvMonths .cvd{position:relative}
 #cvMonths .cvd:has(.cvdc) .dts{display:none}
 #cvMonths .cvd .cvdc{position:absolute;left:0;right:0;bottom:3px;font-size:9.5px;line-height:1;font-weight:600;color:#067647;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
+#cvMonths .cvd:has(.cvdc){justify-content:flex-start!important;padding-top:calc(12% - 1px)!important;line-height:1;font-size:10.5px!important}
+#cvMonths .cvd .cvdc{bottom:12%;font-size:7.5px;letter-spacing:-.3px;white-space:nowrap}
+#cvMonths .cvd.has.gig .cvdc{color:#fff;opacity:.9}
 #cvMonths .cvd .cvdc.neg{color:#b42318}
 #view-leads .ldlist .cv:has(.cvnet){flex-direction:column;align-items:flex-end;gap:1px}
 #view-leads .cv .cvg{display:inline-flex;align-items:center;gap:8px}
@@ -3501,7 +3509,6 @@ body:has(#cvBar:not([hidden])) #savedHint{bottom:96px}
     <span class="mark" role="link" tabindex="0" aria-label="Soci Pizza, home (Calendar)" style="cursor:pointer" onclick="location.hash='#event-planner'" onkeydown="if(event.key==='Enter'){location.hash='#event-planner'}"></span>
     <div class="tabs">
       <a href="#event-planner" data-view="planner">Calendar<span class="navbadge" id="plBadge" hidden></span></a>
-      <a href="#leads" data-view="leads">Inbox</a>
       <a href="#invoice" data-view="invoice">Invoices</a>
       <a href="#payments" data-view="payments">Payments</a>
 
@@ -4325,6 +4332,59 @@ body:has(#cvBar:not([hidden])) #savedHint{bottom:96px}
   inv('1055', 'Nate', 'Ross', 'nate.ross@example.com', 'Ross Engagement Party (Truck Package, 50 Guests)', E.ross, 2235, '7:00pm - 9:00pm', '5 Bellevue Ct, Chapel Hill, NC', 'Margherita, Pepperoni, Bianca', 0.5, 3, 'Orange');
   inv('1056', 'Asha', 'Patel', 'asha.patel@example.com', 'Patel Corporate Lunch (Tent Package, 60 Guests)', E.patel, 1890, '11:30am - 1:30pm', '900 Perimeter Park Dr, Morrisville, NC', 'Margherita, Pepperoni, Bianca', 0, 2, 'Durham');
   inv('1048', 'Ridgeway', 'Corp', 'events@ridgeway.example.com', 'Ridgeway Corp Lunch (Truck Package, 50 Guests)', plus(-5), 2220, '11:30am - 1:30pm', '1 Innovation Way, Morrisville, NC', 'Margherita, Pepperoni, Bianca', 1, 60, 'Wake');
+  // ---------- 2026 so far: past gigs, paid in full ----------
+  const P26 = [];
+  inv('1020', 'Casey', 'Cole', 'casey.cole@example.com', "Cole Wedding (Truck Package, 45 Guests)", new Date('2026-01-24T12:00:00'), 1950, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 351, 'Wake'); P26.push(['1020', '2026-01-24']);
+  inv('1021', 'Rowan', 'Brooks', 'rowan.brooks@example.com', "Brooks Birthday (Tent Package, 60 Guests)", new Date('2026-02-07T12:00:00'), 1800, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 337, 'Wake'); P26.push(['1021', '2026-02-07']);
+  inv('1022', 'Tina', 'Shaw', 'tina.shaw@example.com', "Triangle Tech Lunch (Truck Package, 80 Guests)", new Date('2026-02-21T12:00:00'), 3070, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 323, 'Wake'); P26.push(['1022', '2026-02-21']);
+  inv('1023', 'Hal', 'River', 'hal.river@example.com', "Haw River Farm Dinner (Truck Package, 110 Guests)", new Date('2026-03-14T12:00:00'), 4030, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 302, 'Wake'); P26.push(['1023', '2026-03-14']);
+  inv('1024', 'Jade', 'Moore', 'jade.moore@example.com', "Moore Engagement Party (Tent Package, 140 Guests)", new Date('2026-04-04T12:00:00'), 4200, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 281, 'Wake'); P26.push(['1024', '2026-04-04']);
+  inv('1025', 'Paul', 'Ames', 'paul.ames@example.com', "Ames Wedding (Truck Package, 35 Guests)", new Date('2026-04-18T12:00:00'), 1950, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 267, 'Wake'); P26.push(['1025', '2026-04-18']);
+  inv('1026', 'Kara', 'Lynn', 'kara.lynn@example.com', "Lynn Graduation Party (Truck Package, 70 Guests)", new Date('2026-05-02T12:00:00'), 2750, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 253, 'Wake'); P26.push(['1026', '2026-05-02']);
+  inv('1027', 'Gus', 'Hart', 'gus.hart@example.com', "Hart Family Reunion (Tent Package, 45 Guests)", new Date('2026-05-16T12:00:00'), 1350, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 239, 'Wake'); P26.push(['1027', '2026-05-16']);
+  inv('1028', 'Lena', 'Cruz', 'lena.cruz@example.com', "Cruz Wedding (Truck Package, 60 Guests)", new Date('2026-05-30T12:00:00'), 2430, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 225, 'Wake'); P26.push(['1028', '2026-05-30']);
+  inv('1029', 'Drew', 'Mills', 'drew.mills@example.com', "Mills Office Lunch (Truck Package, 80 Guests)", new Date('2026-06-12T12:00:00'), 3070, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 212, 'Wake'); P26.push(['1029', '2026-06-12']);
+  inv('1030', 'Rosa', 'Vega', 'rosa.vega@example.com', "Vega Birthday (Tent Package, 110 Guests)", new Date('2026-06-27T12:00:00'), 3300, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 197, 'Wake'); P26.push(['1030', '2026-06-27']);
+  inv('1031', 'Seth', 'Young', 'seth.young@example.com', "Young Wedding (Truck Package, 140 Guests)", new Date('2026-07-18T12:00:00'), 4990, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 176, 'Wake'); P26.push(['1031', '2026-07-18']);
+  inv('1032', 'Amy', 'Stone', 'amy.stone@example.com', "Stone Rehearsal Dinner (Truck Package, 35 Guests)", new Date('2026-08-08T12:00:00'), 1950, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 155, 'Wake'); P26.push(['1032', '2026-08-08']);
+  inv('1033', 'Cole', 'Baker', 'cole.baker@example.com', "Baker Block Party (Tent Package, 70 Guests)", new Date('2026-08-29T12:00:00'), 2100, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 134, 'Wake'); P26.push(['1033', '2026-08-29']);
+  inv('1034', 'Iris', 'Wolfe', 'iris.wolfe@example.com', "Wolfe Wedding (Truck Package, 45 Guests)", new Date('2026-09-12T12:00:00'), 1950, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 120, 'Wake'); P26.push(['1034', '2026-09-12']);
+  inv('1035', 'Dev', 'Rao', 'dev.rao@example.com', "Rao Company Picnic (Truck Package, 60 Guests)", new Date('2026-09-19T12:00:00'), 2430, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 113, 'Wake'); P26.push(['1035', '2026-09-19']);
+  inv('1036', 'Faye', 'Dunn', 'faye.dunn@example.com', "Dunn Anniversary (Tent Package, 80 Guests)", new Date('2026-10-03T12:00:00'), 2400, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 99, 'Wake'); P26.push(['1036', '2026-10-03']);
+  inv('1037', 'Will', 'Ross', 'will.ross@example.com', "Ross Wedding (Truck Package, 110 Guests)", new Date('2026-10-10T12:00:00'), 4030, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 92, 'Wake'); P26.push(['1037', '2026-10-10']);
+  inv('1038', 'Opal', 'King', 'opal.king@example.com', "King Birthday (Truck Package, 140 Guests)", new Date('2026-10-17T12:00:00'), 4990, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 85, 'Wake'); P26.push(['1038', '2026-10-17']);
+  inv('1039', 'Joel', 'Fox', 'joel.fox@example.com', "Fox Fall Party (Tent Package, 35 Guests)", new Date('2026-10-24T12:00:00'), 1350, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 78, 'Wake'); P26.push(['1039', '2026-10-24']);
+  inv('1040', 'Nora', 'Bell', 'nora.bell@example.com', "Bell Wedding (Truck Package, 70 Guests)", new Date('2026-10-31T12:00:00'), 2750, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 71, 'Wake'); P26.push(['1040', '2026-10-31']);
+  inv('1041', 'Rex', 'Long', 'rex.long@example.com', "Long Tailgate (Truck Package, 45 Guests)", new Date('2026-11-07T12:00:00'), 1950, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 64, 'Wake'); P26.push(['1041', '2026-11-07']);
+  inv('1042', 'June', 'Hayes', 'june.hayes@example.com', "Hayes Wedding (Tent Package, 60 Guests)", new Date('2026-11-14T12:00:00'), 1800, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 57, 'Wake'); P26.push(['1042', '2026-11-14']);
+  inv('1043', 'Ty', 'Gomez', 'ty.gomez@example.com', "Gomez Thanksgiving (Truck Package, 80 Guests)", new Date('2026-11-21T12:00:00'), 3070, '6:00pm - 8:00pm', 'Pittsboro, NC', 'Margherita, Pepperoni, Bianca', 1, 50, 'Wake'); P26.push(['1043', '2026-11-21']);
+  // ---------- 2027 season: booked gigs spread across the year ----------
+  const Y27 = [];
+  inv('1060', "Maya", "Brooks", 'maya.brooks@example.com', "Brooks Winter Wedding (Tent Package, 85 Guests)", new Date('2027-01-16T12:00:00'), 2550, '6:00pm - 8:00pm', "The Cookery, Durham, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 30, 'Durham'); Y27.push(['1060', '2027-01-16', 0.5]);
+  inv('1061', "Owen", "Price", 'owen.price@example.com', "Price Valentine’s Dinner Party (Tent Package, 30 Guests)", new Date('2027-02-13T12:00:00'), 1350, '6:00pm - 8:00pm', "14 Glenwood Ave, Raleigh, NC", 'Margherita, Pepperoni, Bianca', 0.5, 33, 'Wake'); Y27.push(['1061', '2027-02-13', 0.5]);
+  inv('1062', "Sofia", "Reyes", 'sofia.reyes@example.com', "Reyes Quinceañera (Truck Package, 120 Guests)", new Date('2027-02-27T12:00:00'), 4350, '6:00pm - 8:00pm', "22 Hope Valley Rd, Durham, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 36, 'Durham'); Y27.push(['1062', '2027-02-27', 0.5]);
+  inv('1063', "Ben", "Carter", 'ben.carter@example.com', "Carter Company Kickoff (Tent Package, 60 Guests)", new Date('2027-03-13T12:00:00'), 1800, '6:00pm - 8:00pm', "300 Fayetteville St, Raleigh, NC", 'Margherita, Pepperoni, Bianca', 0.5, 39, 'Wake'); Y27.push(['1063', '2027-03-13', 0.5]);
+  inv('1064', "Julia", "Novak", 'julia.novak@example.com', "Novak Rehearsal Dinner (Truck Package, 50 Guests)", new Date('2027-03-26T12:00:00'), 2110, '6:00pm - 8:00pm', "Carolina Inn, Chapel Hill, NC", 'Margherita, Pepperoni, Bianca', 0.5, 42, 'Orange'); Y27.push(['1064', '2027-03-26', 0.5]);
+  inv('1065', "Leo", "Grant", 'leo.grant@example.com', "Grant Wedding (Truck Package, 140 Guests)", new Date('2027-04-17T12:00:00'), 4990, '6:00pm - 8:00pm', "Fearrington Barn, Pittsboro, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 45, 'Wake'); Y27.push(['1065', '2027-04-17', 0.5]);
+  inv('1066', "Nina", "Ford", 'nina.ford@example.com', "Ford Graduation Party (Tent Package, 45 Guests)", new Date('2027-04-24T12:00:00'), 1350, '6:00pm - 8:00pm', "9 Cedar Fork Rd, Cary, NC", 'Margherita, Pepperoni, Bianca', 0.5, 48, 'Wake'); Y27.push(['1066', '2027-04-24', 0.5]);
+  inv('1067', "Isaac", "Hale", 'isaac.hale@example.com', "Hale Wedding (Truck Package, 110 Guests)", new Date('2027-05-08T12:00:00'), 4030, '6:00pm - 8:00pm', "Hidden Acres Farm, Sanford, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 51, 'Lee'); Y27.push(['1067', '2027-05-08', 0.5]);
+  inv('1068', "Ruby", "Lane", 'ruby.lane@example.com', "Lane Birthday Bash (Tent Package, 35 Guests)", new Date('2027-05-15T12:00:00'), 1350, '6:00pm - 8:00pm', "56 Oak Hollow Dr, Apex, NC", 'Margherita, Pepperoni, Bianca', 0.5, 54, 'Wake'); Y27.push(['1068', '2027-05-15', 0.5]);
+  inv('1069', "Ava", "Turner", 'ava.turner@example.com', "Turner Wedding (Truck Package, 160 Guests)", new Date('2027-05-22T12:00:00'), 5630, '6:00pm - 8:00pm', "The Barn at Bynum, Pittsboro, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 57, 'Wake'); Y27.push(['1069', '2027-05-22', 0.5]);
+  inv('1070', "Eli", "Ward", 'eli.ward@example.com', "Ward Memorial Day Cookout (Tent Package, 70 Guests)", new Date('2027-05-29T12:00:00'), 2100, '6:00pm - 8:00pm', "1200 Club Blvd, Durham, NC", 'Margherita, Pepperoni, Bianca', 0.5, 60, 'Durham'); Y27.push(['1070', '2027-05-29', 0.5]);
+  inv('1071', "Zoe", "Bishop", 'zoe.bishop@example.com', "Bishop Wedding (Truck Package, 95 Guests)", new Date('2027-06-05T12:00:00'), 3550, '6:00pm - 8:00pm', "Ayr Mount, Hillsborough, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 63, 'Orange'); Y27.push(['1071', '2027-06-05', 0.5]);
+  inv('1072', "Sam", "Ortiz", 'sam.ortiz@example.com', "Ortiz Graduation Party (Tent Package, 55 Guests)", new Date('2027-06-12T12:00:00'), 1650, '6:00pm - 8:00pm', "4 Shady Lane, Durham, NC", 'Margherita, Pepperoni, Bianca', 0.5, 66, 'Durham'); Y27.push(['1072', '2027-06-12', 0.5]);
+  inv('1073', "Mia", "Foster", 'mia.foster@example.com', "Foster Wedding Cocktail Hour (Tent Package, 180 Guests)", new Date('2027-06-19T12:00:00'), 5400, '6:00pm - 8:00pm', "Merrimon-Wynne House, Raleigh, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 69, 'Wake'); Y27.push(['1073', '2027-06-19', 0.5]);
+  inv('1074', "Jack", "Rivera", 'jack.rivera@example.com', "Rivera Summer Party (Truck Package, 75 Guests)", new Date('2027-07-10T12:00:00'), 2910, '6:00pm - 8:00pm', "18 Lakeview Dr, Chapel Hill, NC", 'Margherita, Pepperoni, Bianca', 0.5, 72, 'Orange'); Y27.push(['1074', '2027-07-10', 0.5]);
+  inv('1075', "Ella", "Brennan", 'ella.brennan@example.com', "Brennan Rehearsal Dinner (Tent Package, 40 Guests)", new Date('2027-08-14T12:00:00'), 1350, '6:00pm - 8:00pm', "Mosaic, Pittsboro, NC", 'Margherita, Pepperoni, Bianca', 0.5, 75, 'Wake'); Y27.push(['1075', '2027-08-14', 0.5]);
+  inv('1076', "Noah", "Kim", 'noah.kim@example.com', "Kim Wedding (Truck Package, 130 Guests)", new Date('2027-09-11T12:00:00'), 4670, '6:00pm - 8:00pm', "Bay 7, Durham, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 78, 'Wake'); Y27.push(['1076', '2027-09-11', 0.5]);
+  inv('1077', "Lucy", "Moss", 'lucy.moss@example.com', "Moss Office Lunch (Tent Package, 60 Guests)", new Date('2027-09-24T12:00:00'), 1800, '11:30am - 1:30pm', "American Tobacco Campus, Durham, NC", 'Margherita, Pepperoni, Bianca', 0.5, 81, 'Durham'); Y27.push(['1077', '2027-09-24', 0.5]);
+  inv('1078', "Henry", "Park", 'henry.park@example.com', "Park Wedding (Truck Package, 150 Guests)", new Date('2027-10-02T12:00:00'), 5310, '6:00pm - 8:00pm', "Chatham Station, Siler City, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 84, 'Wake'); Y27.push(['1078', '2027-10-02', 0.5]);
+  inv('1079', "Ivy", "Coleman", 'ivy.coleman@example.com', "Coleman Fall Festival (Tent Package, 90 Guests)", new Date('2027-10-09T12:00:00'), 2700, '6:00pm - 8:00pm', "Maple View Farm, Hillsborough, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 87, 'Orange'); Y27.push(['1079', '2027-10-09', 0.5]);
+  inv('1080', "Luke", "Diaz", 'luke.diaz@example.com', "Diaz Wedding (Truck Package, 115 Guests)", new Date('2027-10-16T12:00:00'), 4190, '6:00pm - 8:00pm', "Rose Hill Farm, Sanford, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0.5, 90, 'Lee'); Y27.push(['1080', '2027-10-16', 0.5]);
+  inv('1081', "Chloe", "Webb", 'chloe.webb@example.com', "Webb Birthday Party (Tent Package, 28 Guests)", new Date('2027-10-23T12:00:00'), 1350, '6:00pm - 8:00pm', "3 Kildaire Ct, Cary, NC", 'Margherita, Pepperoni, Bianca', 0.5, 93, 'Wake'); Y27.push(['1081', '2027-10-23', 0.5]);
+  inv('1082', "Theo", "Hunt", 'theo.hunt@example.com', "Hunt Wedding (Truck Package, 100 Guests)", new Date('2027-11-06T12:00:00'), 3710, '6:00pm - 8:00pm', "The Bradford, Chapel Hill, NC", 'Margherita, Pepperoni, Bianca, Prosciutto & Arugula', 0, 96, 'Orange'); Y27.push(['1082', '2027-11-06', 0]);
+  inv('1083', "Ada", "Quinn", 'ada.quinn@example.com', "Quinn Friendsgiving (Tent Package, 40 Guests)", new Date('2027-11-13T12:00:00'), 1350, '6:00pm - 8:00pm', "7 Trinity Ave, Durham, NC", 'Margherita, Pepperoni, Bianca', 0, 99, 'Durham'); Y27.push(['1083', '2027-11-13', 0]);
+  inv('1084', "Max", "Fields", 'max.fields@example.com', "Fields Holiday Party (Tent Package, 65 Guests)", new Date('2027-12-04T12:00:00'), 1950, '6:00pm - 8:00pm', "500 Glenwood Ave, Raleigh, NC", 'Margherita, Pepperoni, Bianca', 0, 102, 'Wake'); Y27.push(['1084', '2027-12-04', 0]);
   INV.sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   // ---------- Google Calendar (events already on the calendar) ----------
@@ -4346,6 +4406,8 @@ body:has(#cvBar:not([hidden])) #savedHint{bottom:96px}
     { id: 'evHold', status: 'confirmed', summary: 'Hold: Bell office lunch (40 guests)', start: { date: L[1].iso }, end: { date: iso(new Date(L[1].date.getTime() + DAY)) }, organizer: { self: true }, description: 'Tentative, waiting on deposit', attendees: [] },
     { id: 'evDough', status: 'confirmed', summary: 'Dough order arrives', start: { date: iso(plus(5)) }, end: { date: iso(plus(6)) }, organizer: { self: true }, description: '', attendees: [] },
   ];
+  P26.forEach(([no, d]) => EVENTS.push(ev('ev' + no, byNo(no), new Date(d + 'T12:00:00'))));
+  Y27.forEach(([no, d, paid]) => { if (paid) EVENTS.push(ev('ev' + no, byNo(no), new Date(d + 'T12:00:00'))); });
 
   // ---------- Square orders (for editing past invoices) ----------
   const ORDER = no => { const i = byNo(no) || INV[0]; const g = +((/(\d+) Guests/.exec(i.title) || [])[1] || 45); const truck = /Truck/.test(i.title);
@@ -4386,7 +4448,7 @@ body:has(#cvBar:not([hidden])) #savedHint{bottom:96px}
     if (s === 'customers' && (m === 'search' || m === 'list')) return wrap({ customers: INV.map(i => ({ id: i.primary_recipient.customer_id, given_name: i.primary_recipient.given_name, family_name: i.primary_recipient.family_name, email_address: i.primary_recipient.email_address, phone_number: '+19195550100' })) });
     if (s === 'catalog') return wrap({ objects: [] });
     if (tool === 'make_api_request') { // writes: pretend they worked
-      if (s === 'invoices' && (m === 'create' || m === 'publish' || m === 'update')) { const i = Object.assign({ id: 'inv_demo' + Date.now(), invoice_number: String(1057 + INV.length - 8), status: m === 'publish' ? 'UNPAID' : 'DRAFT', version: 1, public_url: '#' }, r.invoice || {}); return wrap({ invoice: i }); }
+      if (s === 'invoices' && (m === 'create' || m === 'publish' || m === 'update')) { const i = Object.assign({ id: 'inv_demo' + Date.now(), invoice_number: String(Math.max(...INV.map(x => +x.invoice_number)) + 1), status: m === 'publish' ? 'UNPAID' : 'DRAFT', version: 1, public_url: '#' }, r.invoice || {}); return wrap({ invoice: i }); }
       if (s === 'orders') return wrap({ order: Object.assign({ id: 'ord_demo' + Date.now(), version: 1 }, r.order || {}) });
       if (s === 'customers') return wrap({ customer: Object.assign({ id: 'cust_demo' + Date.now() }, r) });
       return wrap({});
@@ -7381,7 +7443,7 @@ setStep(1);
     const wrap = $('cvMonths'), el = $('cvYr'); if (!wrap || !el) return;
     if (innerWidth > 900) { const dt = $('cvDet'), cw = wrap.parentElement, sec = cw && (cw.closest('#view-planner') || document.body), top0 = wrap.getBoundingClientRect().top + scrollY; let below = 32; if (cw && sec) { let el = cw; while (el && el !== sec && el !== document.body) { let n = el.nextElementSibling; while (n) { if (n.offsetParent) below += n.getBoundingClientRect().height + (parseFloat(getComputedStyle(n).marginTop) || 0); n = n.nextElementSibling; } el = el.parentElement; } } let H = Math.round(Math.max(360, innerHeight - top0 - below)); const setH = h => { wrap.style.setProperty('--cvmH', h + 'px'); if (dt) dt.style.setProperty('max-height', h + 'px', 'important'); }; setH(H); const over = document.documentElement.scrollHeight - innerHeight; if (over > 0 && over < 240) setH(Math.max(360, H - over)); }
     const hd = $('cvHd'), wr = wrap.getBoundingClientRect(), line = wr.top + (hd ? hd.offsetHeight : 0) + 40, ms = [...wrap.querySelectorAll('.cvm')];
-    let cur = ms[0]; for (const m of ms) { if (m.getBoundingClientRect().top < line) cur = m; else break; }
+    let cur = ms[0], ct = ms[0] ? ms[0].getBoundingClientRect().top : 0; for (const m of ms) { const t = m.getBoundingClientRect().top; if (t < line) { if (t - ct > 4) { cur = m; ct = t; } } else break; }
     if (!cur) return;
     const key = cur.dataset.m, y = key.slice(0, 4), mo = +key.slice(5, 7), q = Math.ceil(mo / 3), nm = window.__netMonths ? window.__netMonths() : {};
     const sum = (a, b) => { let t = 0; for (let x = a; x <= b; x++) t += +nm[y + '-' + pad(x)] || 0; return t; };
@@ -10329,7 +10391,7 @@ const SEED = [{"id": "s0", "t": "Casey Cole Wedding", "st": "Paid in full", "ful
 </script>
 <script>
 (() => {
-  const views = { 'event-planner': 'planner', 'invoice': 'invoice', 'leads': 'leads', 'payments': 'payments', 'tools': 'planner', 'prep': 'planner', 'dough': 'planner' };
+  const views = { 'event-planner': 'planner', 'invoice': 'invoice', 'payments': 'payments', 'tools': 'planner', 'prep': 'planner', 'dough': 'planner' };
   function show() {
     let h = (location.hash || '').slice(1);
     if (!views[h]) h = 'event-planner';
