@@ -3034,13 +3034,17 @@ body:has(#cvBar:not([hidden])) #stWrap{bottom:110px!important}
 #cvMonths .cvd{position:relative}
 #cvMonths .cvd:has(.cvdc) .dts{display:none}
 #cvMonths .cvd .cvdc{position:absolute;left:0;right:0;bottom:3px;font-size:9.5px;line-height:1;font-weight:600;color:#067647;text-align:center;font-variant-numeric:tabular-nums;pointer-events:none}
-#cvMonths .cvd:has(.cvdc){justify-content:flex-start!important;padding-top:calc(12% - 1px)!important;line-height:1;font-size:10.5px!important}
-#cvMonths .cvd .cvdc{bottom:12%;font-size:7.5px;letter-spacing:-.3px;white-space:nowrap}
+#cvMonths .cvd:has(.cvdc),#cvMonths .cvd:has(.cvdd){justify-content:center!important;padding:0!important;line-height:1}
+#cvMonths .cvd:has(.cvdc){font-size:10.5px!important}
+#cvMonths .cvd:has(.cvdc):has(.cvdd){font-size:10px!important}
+#cvMonths .cvd:has(.cvdd) .cvdc{margin-top:1px}
+#cvMonths .cvd .cvdc{position:static!important;margin-top:1.5px;font-size:7.5px;letter-spacing:-.3px;white-space:nowrap}
+#cvMonths .cvd .cvdd{order:-1;display:flex;align-items:center;gap:1.5px;height:2.5px;margin:0 0 1.5px;padding:0!important;color:inherit!important;pointer-events:none}
+#cvMonths .cvd .cvdd i{width:2.5px;height:2.5px;border-radius:50%;background:currentColor!important;opacity:1!important;display:block}
+#cvMonths .cvd .cvdd b{font:700 7px/3px -apple-system,BlinkMacSystemFont,sans-serif;margin-left:.5px}
 #cvMonths .cvd.has.gig .cvdc{color:#fff;opacity:.9}
 #cvMonths .cvd .cvdc.neg{color:#b42318}
 #cvMonths .cvd .dts{display:none!important}
-#cvMonths .cvd .cvcnt{position:absolute;top:-7px;right:-7px;z-index:2;min-width:13px;height:13px;padding:0 2px;box-sizing:border-box;border-radius:7px;background:#fff;color:#2563eb;border:1.25px solid #2563eb;font:600 8.5px/10.5px -apple-system,BlinkMacSystemFont,sans-serif;text-align:center;pointer-events:none}
-#cvMonths .cvd.has.soft .cvcnt{color:#111;border-color:#111}
 #view-leads .ldlist .cv:has(.cvnet){flex-direction:column;align-items:flex-end;gap:1px}
 #view-leads .cv .cvg{display:inline-flex;align-items:center;gap:8px}
 #view-leads .cv .cvnet{font-size:11px;font-weight:500;color:#6b7280;line-height:1.2}
@@ -4391,6 +4395,7 @@ body:has(#cvBar:not([hidden])) #savedHint{bottom:96px}
   // two gigs on the same day (shows the count badge on the calendar)
   inv('1090', 'Mark', 'Ellis', 'mark.ellis@example.com', 'Ellis Office Holiday Lunch (Tent Package, 40 Guests)', new Date('2026-12-19T12:00:00'), 1350, '11:30am - 1:30pm', '200 Main St, Durham, NC', 'Margherita, Pepperoni, Bianca', 0.5, 25, 'Durham'); Y27.push(['1090', '2026-12-19', 0.5]);
   inv('1091', 'Gwen', 'Hollis', 'gwen.hollis@example.com', 'Hollis Graduation Lunch (Tent Package, 50 Guests)', new Date('2027-05-22T12:00:00'), 1500, '11:30am - 1:30pm', '12 Oakwood Ave, Raleigh, NC', 'Margherita, Pepperoni, Bianca', 0.5, 20, 'Wake'); Y27.push(['1091', '2027-05-22', 0.5]);
+  inv('1092', 'Tess', 'Monroe', 'tess.monroe@example.com', 'Monroe Brunch (Tent Package, 30 Guests)', new Date('2027-05-22T12:00:00'), 1350, '10:00am - 12:00pm', '4 Hillcrest Rd, Cary, NC', 'Margherita, Pepperoni, Bianca', 0.5, 18, 'Wake'); Y27.push(['1092', '2027-05-22', 0.5]);
   INV.sort((a, b) => b.created_at.localeCompare(a.created_at));
 
   // ---------- Google Calendar (events already on the calendar) ----------
@@ -7427,7 +7432,7 @@ setStep(1);
       for (let i = 0; i < first; i++) h += '<span></span>';
       for (let d = 1; d <= days; d++) {
         const key = y + '-' + pad(mo + 1) + '-' + pad(d), L = byDay[key] || [], PL = byP[key] || [], cls = 'cvd' + (PL.length ? ' pers' + (PL.some(x => x.fin) ? ' fin' : '') : '') + (L.length ? ' has' + (L.some(isGig) ? ' gig' : ' soft') : '') + (L.some(x => x.flags.length) ? ' chg' : '') + (key === iso(today) ? ' today' : '') + (key === selDay ? ' sel' : '');
-        h += '<button type="button" class="' + cls + '" data-d="' + key + '" title="' + esc(L.map(x => x.title).concat(PL.map(x => 'Personal: ' + x.title)).join(' | ')) + '">' + d + (() => { const t = L.reduce((a, x) => { const c = contribOf(x); return c ? a + c.net : a; }, 0); return t ? '<small class="cvdc' + (t < 0 ? ' neg' : '') + '">' + window.__k(t) + '</small>' : ''; })() + (L.length > 1 ? '<span class="cvcnt">' + L.length + '</span>' : '') + '</button>';
+        h += '<button type="button" class="' + cls + '" data-d="' + key + '" title="' + esc(L.map(x => x.title).concat(PL.map(x => 'Personal: ' + x.title)).join(' | ')) + '">' + d + (() => { const t = L.reduce((a, x) => { const c = contribOf(x); return c ? a + c.net : a; }, 0); return t ? '<small class="cvdc' + (t < 0 ? ' neg' : '') + '">' + window.__k(t) + '</small>' : ''; })() + (L.length > 1 ? '<span class="cvdd">' + '<i></i>'.repeat(Math.min(L.length, 3)) + (L.length > 3 ? '<b>+</b>' : '') + '</span>' : '') + '</button>';
       }
       h += '</div></div>';
     }
